@@ -30,7 +30,7 @@ If you tried to build the library now for a simulator it would work, but it woul
 
 Return to the project's Build Settings. Change the Architectures setting to "Standard". Unfortunately the targets each have their own setting, but they don't really need to, so lets delete the target-level settings. Click on the "mariadbclient" target, then select the Architectures setting, and press the delete key. This will delete the target-level setting, and it will use the project-level setting. Repeat this for all other targets. Though it's not necessary to modify all targets' architectures, just in case any errors occur. 
 
-As static libraries for iOS require bitcode compile flag, we need to open the project's Build Settings, search "Other C flags" and add "-fembed-bitcode" into each section.
+As static libraries for iOS require bitcode compile flag, we need to open the project's Build Settings, search "Other C flags" and add "-fembed-bitcode" into debug and release section of __related targets__.
 
 Next we're going to change our build to use Release builds. Click on on Scheme dropdown on the top left, and go to "Edit Scheme...". Switch the "Build Configuration" to "Release", and click Close.
 
